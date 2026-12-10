@@ -1,0 +1,25 @@
+{
+  "name": "vvs-tema15",
+  "version": "1.0.0",
+  "description": "VVS – Tema 15: Visual Regression Testing uz multimodalnu AI trijažu",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ndenic1/VVS-Tema15.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/ndenic1/VVS-Tema15/issues"
+  },
+  "homepage": "https://github.com/ndenic1/VVS-Tema15#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "http-server": "^14.1.1"
+  }
+}

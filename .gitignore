@@ -1,0 +1,12 @@
+# Node.js
+node_modules/
+
+# Playwright
+test-results/
+playwright-report/
+playwright/.cache/
+playwright/.auth/
+
+# Sistemske datoteke
+.DS_Store
+Thumbs.db
