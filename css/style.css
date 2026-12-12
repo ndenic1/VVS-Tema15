@@ -673,3 +673,13 @@ tr[class~="--new"] {
         scroll-behavior: auto !important;
     }
 }
+
+/* Eksperiment 2 (Clan 2): Skrivanje dugmeta za cuvanje mjerenja putem z-indexa */
+form[data-testid="forma"] {
+    position: relative;
+}
+
+form button[data-testid="submit"] {
+    position: relative;
+    z-index: -1;
+}
