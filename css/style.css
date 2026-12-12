@@ -673,3 +673,12 @@ tr[class~="--new"] {
         scroll-behavior: auto !important;
     }
 }
+
+/* Eksperiment 1 (Clan 2): Preklapanje elemenata na mobilnoj rezoluciji */
+@media (max-width: 480px) {
+    .glavna-navigacija {
+        position: relative;
+        margin-bottom: -75px;
+        z-index: 10;
+    }
+}
