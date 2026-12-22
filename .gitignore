@@ -10,3 +10,6 @@ playwright/.auth/
 # Sistemske datoteke
 .DS_Store
 Thumbs.db
+
+#Vscode
+.vscode/
