@@ -1,0 +1,13 @@
+UOČENE RAZLIKE: U obrascu „Unos novog mjerenja“ (lijevo, u sredini stranice) na trenutnom prikazu nema dugmeta „Sačuvaj mjerenje“. Na referentnoj slici to je zeleno dugme preko cijele širine obrasca, ispod polja „Hitna intervencija/Incident“. Na trenutnoj slici na tom mjestu je samo bijela površina. Kartica obrasca je ostala iste visine, pa je prostor za dugme i dalje zauzet. Diff slika crveno označava samo područje tog dugmeta. Zaglavlje, navigacija, bočni paneli, tabela „Historija potrošnje“ i podnožje su na diff slici sivi, dakle nepromijenjeni.
+
+KLASIFIKACIJA: KRITIČNA/FUNKCIONALNA REGRESIJA
+
+OBRAZLOŽENJE: Ovo je jedino dugme za slanje obrasca. Bez njega korisnik ne može sačuvati novo mjerenje, a to je glavna funkcija ovog dijela stranice. Nije kozmetička promjena, jer se nije promijenio samo izgled: kontrola je vizuelno potpuno nestala i korisnik je ne može ni vidjeti ni prepoznati. Nije ni lažno pozitivan rezultat. Razlika nije šum renderovanja, antialiasing ili dinamički sadržaj poput datuma. Radi se o jasno ograničenom elementu koji postoji na referentnoj slici, a na trenutnoj ga nema.
+
+UTICAJ NA KORISNIKA: Korisnik može popuniti polja: izabrati energent, unijeti količinu i datum i označiti incident. Ne vidi način da unos sačuva. Novo mjerenje praktično ne može dodati. Pregled historije i brisanje postojećih zapisa (dugmad „Obriši“) ostaju vidljivi i izgledaju dostupno.
+
+PREPORUKA: Ispraviti, i to kao visok prioritet. Treba provjeriti zašto se dugme ne prikazuje: CSS (npr. bijela boja na bijeloj pozadini, `visibility: hidden`, `opacity: 0`), uslovno renderovanje ili uklonjen element. Nakon ispravke treba ponovo pokrenuti vizuelni test i ručno provjeriti da se mjerenje može sačuvati. Ovu razliku ne treba maskirati.
+
+SIGURNOST: visoka
+
+OGRANIČENJA: Sa slika se ne može utvrditi da li dugme stvarno ne postoji u DOM-u ili postoji, ali je nevidljivo. Pošto je prostor ostao zauzet, moguće je da je element tu, ali skriven. U tom slučaju bi se možda mogao aktivirati klikom na prazan prostor, tastaturom (Tab/Enter) ili čitačem ekrana, ali to se vizuelno ne može provjeriti. Ne može se zaključiti ni da li slanje obrasca radi na serverskoj strani, da li se problem javlja u svim preglednicima i na svim veličinama ekrana, niti kako se ponaša dio tabele koji je odsječen na dnu (treći red je djelimično vidljiv na obje slike).

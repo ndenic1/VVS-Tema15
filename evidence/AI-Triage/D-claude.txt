@@ -1,0 +1,13 @@
+UOČENE RAZLIKE: Razlika je samo u tri kartice s pokazateljima u gornjem dijelu „Kontrolne ploče“: „Ukupna emisija CO2“, „Ušteda energije“ i „Status postrojenja“. U _actual slici naslovi i vrijednosti (4476.87 kg, 18%, Kritično) pomjereni su za otprilike 2 piksela udesno i 2 piksela naniže u odnosu na _expected. Diff slika crveno-žutim obrubom označava samo tekst u te tri kartice. Okviri, veličina i položaj kartica, zaglavlje s navigacijom, sekcija „Analiza sezonalnosti“, bočni paneli „Obavijesti“ i „Ekološki cilj“ te podnožje nisu označeni kao promijenjeni. Tekst i vrijednosti su isti.
+
+KLASIFIKACIJA: KOZMETIČKA PROMJENA
+
+OBRAZLOŽENJE: Nije kritična/funkcionalna regresija jer je sav tekst potpun, čitljiv i ne preklapa se. Nijedan element nije odsječen, sakriven niti je postao nedostupan, a vrijednosti su iste. Nije ni lažno pozitivan rezultat: pomak je ujednačen, u istom smjeru i iste veličine u sve tri kartice, i ograničen je na jednu vrstu komponente. To više liči na namjernu ili slučajnu promjenu CSS-a (npr. unutrašnjeg razmaka kartice) nego na šum renderovanja. Šum bi obično dao raspršene razlike u zaglađivanju rubova (anti-aliasing) po cijeloj stranici, a ovdje ih nema. Izgled je dakle stvarno promijenjen, ali bez posljedica po upotrebljivost.
+
+UTICAJ NA KORISNIKA: Korisnik i dalje može pročitati sve pokazatelje i koristiti sve dijelove stranice: navigaciju, izbor energenta, dugme „Prikaži analizu“ i obavijesti. Pomak od nekoliko piksela je jedva primjetan i ne ometa rad.
+
+PREPORUKA: Provjeriti. Treba utvrditi da li je promjena razmaka u karticama namjerna. Ako jeste, ažurirati referentnu (_expected) sliku. Ako nije, vratiti prethodni razmak radi dosljednog izgleda kartica. Maskiranje nije preporučljivo, jer bi sakrilo buduće stvarne promjene u ovim karticama.
+
+SIGURNOST: srednja
+
+OGRANIČENJA: Iz slika se ne vidi da li je promjena namjerna ni koji je CSS ili kod izazvao pomak. Ne može se potvrditi ni da pomak nije posljedica razlike u okruženju (font, skaliranje, preglednik), iako ujednačen pomak u samo jednoj komponenti to čini manje vjerovatnim. Ne vidi se kako se stranica ponaša na drugim širinama ekrana, u drugim stanjima (hover, fokus, nakon klika na „Prikaži analizu“) ni s dužim tekstom, gdje bi veći razmak mogao izazvati prelamanje ili odsijecanje.

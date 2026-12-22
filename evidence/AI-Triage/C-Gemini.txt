@@ -1,0 +1,13 @@
+UOČENE RAZLIKE: Jedina razlika nalazi se u desnoj bočnoj traci, unutar kartice „Obavijesti“ u sekciji „Posljednje ažuriranje“: oznaka vremena promijenjena je sa `2026-12-10 12:00` ([C_expected.png](file:///C:/AI-Triage/Slucaj_C/C_expected.png)) na `2026-12-10 12:05` ([C_actual.png](file:///C:/AI-Triage/Slucaj_C/C_actual.png)). Na slici razlika ([C_diff.png](file:///C:/AI-Triage/Slucaj_C/C_diff.png)) označena je isključivo posljednja cifra minuta (`0` naspram `5`). Svi ostali elementi stranice (zaglavlje, navigacija, kartice s pokazateljima, sekcija „Analiza sezonalnosti“, kartica „Ekološki cilj“ i podnožje) vizualno su identični.
+
+KLASIFIKACIJA: LAŽNO POZITIVAN REZULTAT
+
+OBRAZLOŽENJE: Promjena se odnosi isključivo na dinamički podatak — vrijeme posljednjeg ažuriranja, koje se po samom opisu u kartici („Podaci o potrošnji energenata se redovno ažuriraju.“) prirodno mijenja tokom vremena ili između dva pokretanja testa. Ne radi se o kritičnoj/funkcionalnoj regresiji jer nijedan sadržaj nije skriven, nečitljiv ni onemogućen, niti je funkcionalnost narušena. Također se ne radi o kozmetičkoj promjeni jer dizajn, raspored, boje, font, poravnanje i dimenzije elemenata uopće nisu promijenjeni.
+
+UTICAJ NA KORISNIKA: Nema negativnog uticaja. Korisnik može normalno pročitati sav sadržaj i vidjeti sve kontrole na stranici (navigacijska dugmad, KPI kartice, izbor energenta i dugme „Prikaži analizu“).
+
+PREPORUKA: Ignorisati/maskirati. U vizuelnom regresijskom testu potrebno je maskirati polje s vremenskom oznakom „Posljednje ažuriranje“ ili fiksirati vrijeme/podatke u testnom okruženju, jer će se ta vrijednost inače stalno mijenjati i uzrokovati lažne padove testa.
+
+SIGURNOST: visoka
+
+OGRANIČENJA: Na osnovu samih slika ne može se provjeriti da li je promjena vremena od 5 minuta rezultat stvarnog osvježavanja podataka, nefiksnog sata u testnom okruženju ili eventualne greške u izračunu/vremenskoj zoni na backendu. Također se ne može provjeriti stvarna tačnost prikazanih brojčanih vrijednosti (`4476.87 kg`, `18%`, `Kritično`) niti ispravnost interaktivnih kontrola (klik na dugmad i odabir iz padajućeg menija).

@@ -1,0 +1,13 @@
+UOČENE RAZLIKE: Jedina razlika je u desnoj bočnoj koloni, u kartici „Obavijesti“, ispod naslova „Posljednje ažuriranje“. Vrijeme je u referentnoj slici „2026-12-10 12:00“, a u trenutnoj „2026-12-10 12:05“. Promijenila se samo posljednja cifra minuta (0 → 5). Na diff slici je obojen samo taj mali dio teksta. Ostali dijelovi stranice izgledaju isto na obje slike: zaglavlje, navigacija, kartice s pokazateljima, „Analiza sezonalnosti“, „Ekološki cilj“ i podnožje.
+
+KLASIFIKACIJA: LAŽNO POZITIVAN REZULTAT
+
+OBRAZLOŽENJE: Promijenjen je podatak koji se mijenja sam od sebe: vrijeme posljednjeg ažuriranja. Normalno je da se ono razlikuje između dva snimanja, a i tekst iznad kaže da se podaci „redovno ažuriraju“. Raspored, boje, font, veličina i poravnanje su isti, pa ovo nije kozmetička promjena. Nije ni kritična regresija: datum i vrijeme se jasno čitaju, nisu odsječeni niti preklopljeni, a sve kontrole su vidljive i na svom mjestu.
+
+UTICAJ NA KORISNIKA: Korisnik ne gubi ništa. Može pročitati sav sadržaj i koristiti navigaciju, padajući meni „Struja“ i dugme „Prikaži analizu“ kao i prije. Vidi samo drugačije vrijeme posljednjeg ažuriranja.
+
+PREPORUKA: Ignorisati ovu razliku i maskirati polje s vremenom ažuriranja u vizuelnom testu. Druga mogućnost je da test koristi fiksno vrijeme ili fiksne podatke. Tako se izbjegavaju lažni alarmi kad god se vrijeme promijeni. Ako bi testni podaci trebali biti uvijek isti, treba provjeriti zašto se vrijeme promijenilo.
+
+SIGURNOST: visoka
+
+OGRANIČENJA: Iz slika se ne vidi da li ovo vrijeme dolazi iz pravih podataka ili sistemskog sata, ili bi u testnom okruženju trebalo biti fiksno. Ako je fiksno, promjena od 5 minuta mogla bi značiti problem s podacima, a ne s izgledom. Ne može se ni potvrditi da je vrijeme tačno, da li se elementi ispravno ponašaju na klik, hover ili fokus, niti kako stranica izgleda pri drugim rezolucijama i na mobilnim uređajima.
